@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>指法练习 · 新手打字</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+    :root {
+      --bg-1: #fff4d6;
+      --bg-2: #dff7ff;
+      --bg-3: #ffe8f1;
+      --ink: #1c1b29;
+      --muted: #6a6f8a;
+      --panel: #ffffff;
+      --panel-2: #fffaf0;
+      --panel-border: #ffe2a6;
+      --shadow: 0 16px 32px rgba(32, 38, 57, 0.12);
+      --accent: #ff8fb1;
+      --accent-2: #6fd3ff;
+
+      --l-pinky: #ff6b6b;
+      --l-ring: #ff9f43;
+      --l-middle: #ffd93d;
+      --l-index: #6edc93;
+      --thumbs: #6c8cff;
+      --r-index: #58d6c3;
+      --r-middle: #7b8cff;
+      --r-ring: #4c9cff;
+      --r-pinky: #5b6bd5;
+
+      --space-1: 6px;
+      --space-2: 10px;
+      --space-3: 14px;
+      --space-4: 18px;
+
+      --key-size: clamp(34px, 2.4vw, 42px);
+      --key-pad-y: clamp(6px, 0.8vw, 10px);
+      --key-gap: clamp(4px, 0.6vw, 8px);
+
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: var(--ink);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9), transparent 50%),
+        radial-gradient(circle at 80% 0%, rgba(255, 214, 163, 0.45), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(255, 219, 240, 0.5), transparent 55%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2)),
+        radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+      background-size: auto, auto, auto, auto, 26px 26px;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-2) var(--space-3) var(--space-4);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-1);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 201, 120, 0.6);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7e8 100%);
+      border-radius: 20px;
+      padding: var(--space-3);
+      border: 2px solid var(--panel-border);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 var(--space-1);
+      font-size: 17px;
+      font-family: "Fredoka", "PingFang SC", sans-serif;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin-bottom: var(--space-2);
+    }
+
+    select, button {
+      font-family: inherit;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 201, 120, 0.7);
+      padding: 8px 12px;
+      background: white;
+      cursor: pointer;
+      box-shadow: 0 8px 14px rgba(32, 38, 57, 0.12);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    button.ghost {
+      background: #ffffff;
+    }
+
+    button:hover, select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 18px rgba(32, 38, 57, 0.16);
+    }
+
+    .target {
+      min-height: 80px;
+      padding: var(--space-2);
+      background: var(--panel-2);
+      border-radius: 16px;
+      line-height: 1.6;
+      font-size: clamp(16px, 1.4vw, 18px);
+      letter-spacing: 0.04em;
+      word-break: break-word;
+      border: 2px dashed rgba(255, 170, 104, 0.7);
+    }
+
+    .char {
+      display: inline-block;
+      padding: 2px 1px;
+      border-radius: 6px;
+    }
+
+    .char.space {
+      color: rgba(15, 23, 42, 0.25);
+    }
+
+    .char.current {
+      background: rgba(67, 170, 139, 0.2);
+      border-bottom: 2px solid #43aa8b;
+    }
+
+    .char.correct {
+      color: #1a7f37;
+    }
+
+    .char.wrong {
+      color: #b42318;
+      background: rgba(244, 63, 94, 0.15);
+    }
+
+    .prompt {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin: var(--space-2) 0;
+    }
+
+    .key-target {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #3f3d56, #151426);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .key-target span {
+      font-weight: 700;
+    }
+
+    .finger-label {
+      font-size: 16px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .finger-label strong {
+      --finger-color: rgba(15, 23, 42, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid color-mix(in srgb, var(--finger-color) 70%, transparent);
+      background: color-mix(in srgb, var(--finger-color) 12%, white);
+      color: var(--finger-color);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .finger-label strong::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--finger-color);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--finger-color) 25%, transparent);
+    }
+
+    .finger-label strong.active {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 12px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-1);
+    }
+
+    .top-stats {
+      margin-bottom: var(--space-2);
+    }
+
+    .stat {
+      background: linear-gradient(135deg, #ffffff 0%, #fff2cf 100%);
+      border-radius: 14px;
+      padding: var(--space-2) var(--space-2);
+      border: 2px solid rgba(255, 201, 120, 0.6);
+      box-shadow: 0 8px 14px rgba(32, 38, 57, 0.12);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .keyboard-panel {
+      margin-top: var(--space-1);
+    }
+
+    .keyboard-stage {
+      position: relative;
+      padding-top: 36px;
+      padding-bottom: var(--space-1);
+      overflow: visible;
+    }
+
+    .finger-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .finger-icon {
+      position: absolute;
+      width: 28px;
+      height: 40px;
+      transform: translate(-50%, -70%);
+      transition: left 0.22s ease, top 0.22s ease, transform 0.2s ease;
+    }
+
+    .finger-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 8px 12px rgba(32, 38, 57, 0.24));
+    }
+
+    .finger-icon.active {
+      transform: translate(-50%, -78%) scale(1.12);
+    }
+
+    .finger-icon.active svg {
+      filter:
+        drop-shadow(0 12px 16px rgba(32, 38, 57, 0.32))
+        drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent));
+    }
+
+    .finger-icon[data-finger="l-pinky"],
+    .finger-icon[data-finger="r-pinky"] {
+      width: 22px;
+      height: 34px;
+    }
+
+    .finger-icon[data-finger="l-ring"],
+    .finger-icon[data-finger="r-ring"] {
+      width: 24px;
+      height: 36px;
+    }
+
+    .finger-icon[data-finger="l-middle"],
+    .finger-icon[data-finger="r-middle"] {
+      width: 26px;
+      height: 38px;
+    }
+
+    .finger-icon[data-finger="l-thumb"],
+    .finger-icon[data-finger="r-thumb"] {
+      width: 30px;
+      height: 34px;
+      border-radius: 18px;
+    }
+
+    .finger-icon[data-finger="l-pinky"] { --accent: var(--l-pinky); }
+    .finger-icon[data-finger="l-ring"] { --accent: var(--l-ring); }
+    .finger-icon[data-finger="l-middle"] { --accent: var(--l-middle); }
+    .finger-icon[data-finger="l-index"] { --accent: var(--l-index); }
+    .finger-icon[data-finger="l-thumb"],
+    .finger-icon[data-finger="r-thumb"] { --accent: var(--thumbs); }
+    .finger-icon[data-finger="r-index"] { --accent: var(--r-index); }
+    .finger-icon[data-finger="r-middle"] { --accent: var(--r-middle); }
+    .finger-icon[data-finger="r-ring"] { --accent: var(--r-ring); }
+    .finger-icon[data-finger="r-pinky"] { --accent: var(--r-pinky); }
+
+    .keyboard {
+      display: grid;
+      gap: var(--key-gap);
+      position: relative;
+      z-index: 1;
+    }
+
+    .key-row {
+      display: flex;
+      gap: var(--key-gap);
+      justify-content: center;
+    }
+
+    .key {
+      min-width: var(--key-size);
+      padding: var(--key-pad-y) 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff3da 100%);
+      border: 2px solid rgba(255, 210, 140, 0.8);
+      border-bottom: 4px solid var(--accent, rgba(15, 23, 42, 0.2));
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      position: relative;
+      box-shadow: 0 10px 16px rgba(32, 38, 57, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+
+    .key.md { min-width: calc(var(--key-size) * 1.7); }
+    .key.lg { min-width: calc(var(--key-size) * 2.1); }
+    .key.xl { min-width: calc(var(--key-size) * 2.6); }
+    .key.space { min-width: calc(var(--key-size) * 7.5); }
+
+    .key[data-home="true"]::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--accent, rgba(15, 23, 42, 0.25));
+      border-radius: 999px;
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .key.target {
+      border-color: var(--accent, #0f172a);
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent),
+        0 16px 22px rgba(32, 38, 57, 0.18);
+      transform: translateY(-3px) scale(1.03);
+      background: linear-gradient(180deg, #ffffff 0%, #ffe9b8 100%);
+    }
+
+    .key.pressed {
+      transform: translateY(2px) scale(0.99);
+      box-shadow: inset 0 4px 8px rgba(32, 38, 57, 0.2);
+    }
+
+    .key[data-finger="l-pinky"] { --accent: var(--l-pinky); }
+    .key[data-finger="l-ring"] { --accent: var(--l-ring); }
+    .key[data-finger="l-middle"] { --accent: var(--l-middle); }
+    .key[data-finger="l-index"] { --accent: var(--l-index); }
+    .key[data-finger="thumbs"] { --accent: var(--thumbs); }
+    .key[data-finger="r-index"] { --accent: var(--r-index); }
+    .key[data-finger="r-middle"] { --accent: var(--r-middle); }
+    .key[data-finger="r-ring"] { --accent: var(--r-ring); }
+    .key[data-finger="r-pinky"] { --accent: var(--r-pinky); }
+
+    .feedback {
+      min-height: 22px;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      display: inline-block;
+      padding: var(--space-1) var(--space-2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px dashed rgba(255, 201, 120, 0.7);
+      box-shadow: 0 8px 14px rgba(32, 38, 57, 0.12);
+    }
+
+    .feedback.good { color: #1a7f37; }
+    .feedback.bad { color: #b42318; }
+
+    .completion {
+      display: none;
+      background: linear-gradient(135deg, #7ee8fa 0%, #ffdb7a 100%);
+      color: #1c1b29;
+      border-radius: 16px;
+      padding: var(--space-2);
+      margin-top: var(--space-2);
+      border: 2px solid rgba(255, 201, 120, 0.7);
+      box-shadow: 0 12px 18px rgba(32, 38, 57, 0.18);
+    }
+
+    .completion.show { display: block; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.2fr) minmax(220px, 0.8fr);
+      gap: var(--space-2);
+      align-items: start;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: var(--space-1);
+    }
+
+    @media (max-width: 900px) {
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .key.space { min-width: calc(var(--key-size) * 6.2); }
+    }
+
+    @media (max-height: 780px) {
+      .page {
+        padding: var(--space-1) var(--space-2) var(--space-2);
+      }
+
+      header {
+        margin-bottom: 4px;
+      }
+
+      .panel {
+        padding: var(--space-2);
+      }
+
+      .target {
+        min-height: 72px;
+      }
+
+      .keyboard-stage {
+        padding-top: 28px;
+        padding-bottom: 4px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <h1>指法新手练习</h1>
+        <p>看准按键 + 手指提示，慢慢建立肌肉记忆。</p>
+      </div>
+      <div class="status-pill">点击开始后直接敲键盘即可</div>
+    </header>
+
+    <main>
+      <div class="stack">
+        <section class="panel">
+          <h2>练习区</h2>
+          <div class="controls">
+            <label>
+              课程：
+              <select id="lessonSelect"></select>
+            </label>
+            <button id="startBtn" class="primary">开始 / 重置</button>
+            <button id="soundBtn" class="ghost">声音：开</button>
+          </div>
+
+          <div class="practice-grid">
+            <div class="practice-left">
+              <div id="targetDisplay" class="target" aria-live="polite"></div>
+
+              <div class="prompt">
+                <div class="key-target">目标按键：<span id="currentKey">-</span></div>
+                <div class="finger-label">使用手指：<strong id="fingerName">-</strong></div>
+              </div>
+
+              <div id="feedback" class="feedback">准备就绪。点击开始后输入。</div>
+            </div>
+
+            <div class="practice-right">
+              <div class="stats stats-grid">
+                <div class="stat"><strong id="statProgress">0%</strong>进度</div>
+                <div class="stat"><strong id="statAccuracy">0%</strong>准确率</div>
+                <div class="stat"><strong id="statErrors">0</strong>错误</div>
+                <div class="stat"><strong id="statTime">0s</strong>用时</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="completion" class="completion">
+            <strong>完成啦！</strong>
+            <div id="completionSummary">继续练下一节？</div>
+          </div>
+
+        </section>
+
+        <section class="panel keyboard-panel">
+          <h2>键盘</h2>
+          <div id="keyboardStage" class="keyboard-stage">
+            <div id="fingerOverlay" class="finger-overlay" aria-hidden="true"></div>
+            <div id="keyboard" class="keyboard" aria-label="键盘"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <input id="ghostInput" class="sr-only" autocomplete="off" />
+
+  <script>
+    const lessons = [
+      {
+        id: "home",
+        name: "基础单词 1",
+        text: "all sad dad fall ask lad salt hall ball pass mass glass stall dusk dusk add lass"
+      },
+      {
+        id: "home-words",
+        name: "基础单词 2",
+        text: "lake safe fall glass salad desk lead deal seed file leaf fake fade same"
+      },
+      {
+        id: "add-ei",
+        name: "基础单词 3",
+        text: "like fire time find side kite tide fine life line ride wide mile tile"
+      },
+      {
+        id: "add-tr",
+        name: "基础单词 4",
+        text: "true try turn trust train track tray trip tree treat trial trend drive tried"
+      },
+      {
+        id: "all-basic",
+        name: "基础单词 5",
+        text: "practice progress keep hands home row hold form relax type pace focus steady"
+      }
+    ];
+
+    const fingerMap = {
+      "`": "l-pinky",
+      "1": "l-pinky",
+      "2": "l-ring",
+      "3": "l-middle",
+      "4": "l-index",
+      "5": "l-index",
+      "6": "r-index",
+      "7": "r-index",
+      "8": "r-middle",
+      "9": "r-ring",
+      "0": "r-pinky",
+      "-": "r-pinky",
+      "=": "r-pinky",
+      q: "l-pinky", w: "l-ring", e: "l-middle", r: "l-index", t: "l-index",
+      a: "l-pinky", s: "l-ring", d: "l-middle", f: "l-index", g: "l-index",
+      z: "l-pinky", x: "l-ring", c: "l-middle", v: "l-index", b: "l-index",
+      y: "r-index", u: "r-index", i: "r-middle", o: "r-ring", p: "r-pinky",
+      h: "r-index", j: "r-index", k: "r-middle", l: "r-ring", ";": "r-pinky",
+      n: "r-index", m: "r-index", ",": "r-middle", ".": "r-ring", "/": "r-pinky",
+      "[": "r-pinky", "]": "r-pinky", "\\": "r-pinky", "'": "r-pinky",
+      " ": "thumbs"
+    };
+
+    const fingerNameMap = {
+      "l-pinky": "左小指",
+      "l-ring": "左无名指",
+      "l-middle": "左中指",
+      "l-index": "左食指",
+      "l-thumb": "左拇指",
+      "r-thumb": "右拇指",
+      "r-index": "右食指",
+      "r-middle": "右中指",
+      "r-ring": "右无名指",
+      "r-pinky": "右小指",
+      "thumbs": "双手拇指"
+    };
+
+    const fingerColorMap = {
+      "l-pinky": "var(--l-pinky)",
+      "l-ring": "var(--l-ring)",
+      "l-middle": "var(--l-middle)",
+      "l-index": "var(--l-index)",
+      "l-thumb": "var(--thumbs)",
+      "r-thumb": "var(--thumbs)",
+      "r-index": "var(--r-index)",
+      "r-middle": "var(--r-middle)",
+      "r-ring": "var(--r-ring)",
+      "r-pinky": "var(--r-pinky)",
+      "thumbs": "var(--thumbs)"
+    };
+
+    const fingerSvgMarkup = `
+      <svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3h16a10 10 0 0 1 10 10v28a12 12 0 0 1-12 12H14A12 12 0 0 1 2 41V13A10 10 0 0 1 12 3Z"
+              fill="#f5c9a8" stroke="#c99a7b" stroke-width="1.2"/>
+        <path d="M14 6h12a8 8 0 0 1 8 8v23a10 10 0 0 1-10 10H16A10 10 0 0 1 6 37V14a8 8 0 0 1 8-8Z"
+              fill="#f8d7bf" opacity="0.9"/>
+        <ellipse cx="20" cy="12" rx="9" ry="5.5" fill="#fff2e6" stroke="#e8c9b3" stroke-width="1"/>
+        <path d="M8 30q12 6 24 0" stroke="rgba(0,0,0,0.08)" stroke-width="2" fill="none"/>
+        <path d="M10 38q10 6 20 0" stroke="rgba(0,0,0,0.06)" stroke-width="2" fill="none"/>
+        <path d="M9 10q0 18 0 28" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    const fingerOrder = [
+      "l-pinky",
+      "l-ring",
+      "l-middle",
+      "l-index",
+      "l-thumb",
+      "r-thumb",
+      "r-index",
+      "r-middle",
+      "r-ring",
+      "r-pinky"
+    ];
+
+    const fingerHomeKeys = {
+      "l-pinky": "a",
+      "l-ring": "s",
+      "l-middle": "d",
+      "l-index": "f",
+      "l-thumb": " ",
+      "r-thumb": " ",
+      "r-index": "j",
+      "r-middle": "k",
+      "r-ring": "l",
+      "r-pinky": ";"
+    };
+
+    const keyboardRows = [
+      [
+        { key: "`", label: "`" },
+        { key: "1", label: "1" },
+        { key: "2", label: "2" },
+        { key: "3", label: "3" },
+        { key: "4", label: "4" },
+        { key: "5", label: "5" },
+        { key: "6", label: "6" },
+        { key: "7", label: "7" },
+        { key: "8", label: "8" },
+        { key: "9", label: "9" },
+        { key: "0", label: "0" },
+        { key: "-", label: "-" },
+        { key: "=", label: "=" },
+        { key: "Backspace", label: "Backspace", size: "lg" }
+      ],
+      [
+        { key: "Tab", label: "Tab", size: "md" },
+        { key: "q", label: "Q" },
+        { key: "w", label: "W" },
+        { key: "e", label: "E" },
+        { key: "r", label: "R" },
+        { key: "t", label: "T" },
+        { key: "y", label: "Y" },
+        { key: "u", label: "U" },
+        { key: "i", label: "I" },
+        { key: "o", label: "O" },
+        { key: "p", label: "P" },
+        { key: "[", label: "[" },
+        { key: "]", label: "]" },
+        { key: "\\", label: "\\", size: "md" }
+      ],
+      [
+        { key: "Caps", label: "Caps", size: "lg" },
+        { key: "a", label: "A" },
+        { key: "s", label: "S" },
+        { key: "d", label: "D" },
+        { key: "f", label: "F" },
+        { key: "g", label: "G" },
+        { key: "h", label: "H" },
+        { key: "j", label: "J" },
+        { key: "k", label: "K" },
+        { key: "l", label: "L" },
+        { key: ";", label: ";" },
+        { key: "'", label: "'" },
+        { key: "Enter", label: "Enter", size: "lg" }
+      ],
+      [
+        { key: "Shift", label: "Shift", size: "xl" },
+        { key: "z", label: "Z" },
+        { key: "x", label: "X" },
+        { key: "c", label: "C" },
+        { key: "v", label: "V" },
+        { key: "b", label: "B" },
+        { key: "n", label: "N" },
+        { key: "m", label: "M" },
+        { key: ",", label: "," },
+        { key: ".", label: "." },
+        { key: "/", label: "/" },
+        { key: "ShiftRight", label: "Shift", size: "xl" }
+      ],
+      [
+        { key: "Ctrl", label: "Ctrl", size: "md" },
+        { key: "Alt", label: "Alt", size: "md" },
+        { key: "Cmd", label: "Cmd", size: "md" },
+        { key: " ", label: "Space", size: "space" },
+        { key: "CmdRight", label: "Cmd", size: "md" },
+        { key: "AltRight", label: "Alt", size: "md" },
+        { key: "CtrlRight", label: "Ctrl", size: "md" }
+      ]
+    ];
+
+    const lessonSelect = document.getElementById("lessonSelect");
+    const startBtn = document.getElementById("startBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const targetDisplay = document.getElementById("targetDisplay");
+    const currentKey = document.getElementById("currentKey");
+    const fingerName = document.getElementById("fingerName");
+    const fingerLabel = document.querySelector(".finger-label");
+    const feedback = document.getElementById("feedback");
+    const completion = document.getElementById("completion");
+    const completionSummary = document.getElementById("completionSummary");
+    const statProgress = document.getElementById("statProgress");
+    const statAccuracy = document.getElementById("statAccuracy");
+    const statErrors = document.getElementById("statErrors");
+    const statTime = document.getElementById("statTime");
+    const keyboardStage = document.getElementById("keyboardStage");
+    const fingerOverlay = document.getElementById("fingerOverlay");
+    const keyboard = document.getElementById("keyboard");
+    const ghostInput = document.getElementById("ghostInput");
+
+    let activeLesson = lessons[0];
+    let index = 0;
+    let typed = [];
+    let startTime = null;
+    let timerId = null;
+    let muted = false;
+    let audioCtx = null;
+    let keyElements = new Map();
+    const fingerIcons = new Map();
+    let lastTargetKey = null;
+
+    function buildLessonOptions() {
+      lessons.forEach((lesson) => {
+        const option = document.createElement("option");
+        option.value = lesson.id;
+        option.textContent = lesson.name;
+        lessonSelect.appendChild(option);
+      });
+    }
+
+    function shouldMapKey(key) {
+      return key === " " || key.length === 1;
+    }
+
+    function buildKeyboard() {
+      keyboard.innerHTML = "";
+      keyElements.clear();
+      keyboardRows.forEach((row) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "key-row";
+        row.forEach((item) => {
+          const keyEl = document.createElement("div");
+          keyEl.className = "key";
+          if (item.size) keyEl.classList.add(item.size);
+
+          const label = item.label ?? (item.key === " " ? "Space" : item.key);
+          keyEl.textContent = label;
+          keyEl.dataset.key = item.key;
+
+          const finger = fingerMap[item.key] || "";
+          if (finger) keyEl.dataset.finger = finger;
+          if (item.key === "f" || item.key === "j") keyEl.dataset.home = "true";
+          if (item.key === " ") keyEl.classList.add("space");
+
+          if (shouldMapKey(item.key)) {
+            keyElements.set(item.key, keyEl);
+          }
+
+          rowEl.appendChild(keyEl);
+        });
+        keyboard.appendChild(rowEl);
+      });
+    }
+
+    function buildFingerIcons() {
+      fingerOverlay.innerHTML = "";
+      fingerIcons.clear();
+      fingerOrder.forEach((finger) => {
+        const icon = document.createElement("div");
+        icon.className = "finger-icon";
+        icon.dataset.finger = finger;
+        icon.innerHTML = fingerSvgMarkup;
+        fingerOverlay.appendChild(icon);
+        fingerIcons.set(finger, icon);
+      });
+    }
+
+    function getKeyCenter(key) {
+      const keyEl = keyElements.get(key);
+      if (!keyEl || !keyboardStage) return null;
+      const keyRect = keyEl.getBoundingClientRect();
+      const stageRect = keyboardStage.getBoundingClientRect();
+      return {
+        x: keyRect.left - stageRect.left + keyRect.width / 2,
+        y: keyRect.top - stageRect.top + keyRect.height / 2
+      };
+    }
+
+    function getThumbOffset() {
+      const spaceEl = keyElements.get(" ");
+      if (!spaceEl) return 48;
+      const width = spaceEl.getBoundingClientRect().width;
+      return Math.min(70, Math.max(40, width * 0.22));
+    }
+
+    function placeFingerAt(finger, key, offsetX = 0, offsetY = 0) {
+      const icon = fingerIcons.get(finger);
+      const pos = getKeyCenter(key);
+      if (!icon || !pos) return;
+      icon.style.left = `${pos.x + offsetX}px`;
+      icon.style.top = `${pos.y + offsetY}px`;
+    }
+
+    function positionFingerHome() {
+      const thumbOffset = getThumbOffset();
+      const yOffset = -6;
+      fingerOrder.forEach((finger) => {
+        if (finger === "l-thumb") {
+          placeFingerAt(finger, " ", -thumbOffset, yOffset);
+          return;
+        }
+        if (finger === "r-thumb") {
+          placeFingerAt(finger, " ", thumbOffset, yOffset);
+          return;
+        }
+        const homeKey = fingerHomeKeys[finger];
+        if (homeKey) placeFingerAt(finger, homeKey, 0, yOffset);
+      });
+    }
+
+    function setFingerIconActive(finger) {
+      fingerIcons.forEach((el) => el.classList.remove("active"));
+      if (!finger) return;
+      if (finger === "thumbs") {
+        fingerIcons.get("l-thumb")?.classList.add("active");
+        fingerIcons.get("r-thumb")?.classList.add("active");
+        return;
+      }
+      fingerIcons.get(finger)?.classList.add("active");
+    }
+
+    function moveFingerIcons(nextChar) {
+      const finger = fingerMap[nextChar] || null;
+      const thumbOffset = getThumbOffset();
+      const yOffset = -6;
+
+      fingerOrder.forEach((f) => {
+        if (finger === "thumbs") {
+          if (f === "l-thumb") {
+            placeFingerAt(f, " ", -thumbOffset, yOffset);
+            return;
+          }
+          if (f === "r-thumb") {
+            placeFingerAt(f, " ", thumbOffset, yOffset);
+            return;
+          }
+          const homeKey = fingerHomeKeys[f];
+          if (homeKey) placeFingerAt(f, homeKey, 0, yOffset);
+          return;
+        }
+
+        if (f === finger) {
+          placeFingerAt(f, nextChar, 0, yOffset);
+          return;
+        }
+
+        if (f === "l-thumb") {
+          placeFingerAt(f, " ", -thumbOffset, yOffset);
+          return;
+        }
+
+        if (f === "r-thumb") {
+          placeFingerAt(f, " ", thumbOffset, yOffset);
+          return;
+        }
+
+        const homeKey = fingerHomeKeys[f];
+        if (homeKey) placeFingerAt(f, homeKey, 0, yOffset);
+      });
+
+      setFingerIconActive(finger);
+    }
+
+    function setLesson(id) {
+      activeLesson = lessons.find((lesson) => lesson.id === id) || lessons[0];
+      lessonSelect.value = activeLesson.id;
+      resetLesson();
+    }
+
+    function resetLesson() {
+      index = 0;
+      typed = Array.from({ length: activeLesson.text.length }, () => null);
+      startTime = null;
+      clearInterval(timerId);
+      timerId = null;
+      completion.classList.remove("show");
+      feedback.textContent = "准备就绪。点击开始后输入。";
+      feedback.className = "feedback";
+      renderTarget();
+      updateStats();
+      positionFingerHome();
+      updateGuides();
+    }
+
+    function renderTarget() {
+      targetDisplay.innerHTML = "";
+      activeLesson.text.split("").forEach((ch, i) => {
+        const span = document.createElement("span");
+        span.className = "char";
+        if (ch === " ") span.classList.add("space");
+        if (typed[i] === true) span.classList.add("correct");
+        if (typed[i] === false) span.classList.add("wrong");
+        if (i === index) span.classList.add("current");
+        span.textContent = ch === " " ? "·" : ch;
+        targetDisplay.appendChild(span);
+      });
+    }
+
+    function updateStats() {
+      const totalTyped = typed.filter((v) => v !== null).length;
+      const correct = typed.filter((v) => v === true).length;
+      const errors = typed.filter((v) => v === false).length;
+      const progress = activeLesson.text.length
+        ? Math.round((index / activeLesson.text.length) * 100)
+        : 0;
+      const accuracy = totalTyped ? Math.round((correct / totalTyped) * 100) : 0;
+
+      statProgress.textContent = `${progress}%`;
+      statAccuracy.textContent = `${accuracy}%`;
+      statErrors.textContent = errors;
+
+      if (startTime) {
+        const seconds = Math.floor((Date.now() - startTime) / 1000);
+        statTime.textContent = `${seconds}s`;
+      } else {
+        statTime.textContent = "0s";
+      }
+    }
+
+    function updateGuides() {
+      const nextChar = activeLesson.text[index] || "";
+      const label = nextChar === " " ? "Space" : (nextChar || "-").toUpperCase();
+      currentKey.textContent = label;
+      const finger = fingerMap[nextChar] || null;
+      setFingerActive(finger);
+      highlightTargetKey(nextChar);
+      moveFingerIcons(nextChar);
+      if (finger) {
+        fingerName.textContent = fingerNameMap[finger] || "-";
+        fingerName.classList.add("active");
+        fingerName.style.setProperty("--finger-color", fingerColorMap[finger] || "rgba(15,23,42,0.55)");
+        fingerLabel?.style.setProperty("--finger-color", fingerColorMap[finger] || "rgba(15,23,42,0.55)");
+      } else {
+        fingerName.textContent = "-";
+        fingerName.classList.remove("active");
+        fingerName.style.setProperty("--finger-color", "rgba(15,23,42,0.55)");
+        fingerLabel?.style.setProperty("--finger-color", "rgba(15,23,42,0.55)");
+      }
+    }
+
+    function setFingerActive(finger) {
+      document.querySelectorAll(".finger").forEach((el) => el.classList.remove("active"));
+      if (!finger) return;
+      if (finger === "thumbs") {
+        document.querySelectorAll('[data-finger="l-thumb"], [data-finger="r-thumb"]').forEach((el) => el.classList.add("active"));
+        return;
+      }
+      const target = document.querySelector(`.finger[data-finger="${finger}"]`);
+      if (target) target.classList.add("active");
+    }
+
+    function highlightTargetKey(char) {
+      if (lastTargetKey && keyElements.get(lastTargetKey)) {
+        keyElements.get(lastTargetKey).classList.remove("target");
+      }
+      if (!char) return;
+      const keyEl = keyElements.get(char);
+      if (keyEl) {
+        keyEl.classList.add("target");
+        lastTargetKey = char;
+      }
+    }
+
+    function flashPressedKey(char) {
+      const keyEl = keyElements.get(char);
+      if (!keyEl) return;
+      keyEl.classList.add("pressed");
+      setTimeout(() => keyEl.classList.remove("pressed"), 120);
+    }
+
+    function normalizeKey(eventKey) {
+      if (eventKey === " " || eventKey === "Spacebar" || eventKey === "Space") return " ";
+      if (eventKey.length === 1) return eventKey.toLowerCase();
+      return null;
+    }
+
+    function ensureAudio() {
+      if (muted) return null;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = type === "correct" ? 660 : 220;
+      gain.gain.value = 0.0001;
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.12);
+    }
+
+    function startTimer() {
+      if (timerId) return;
+      startTime = Date.now();
+      timerId = setInterval(updateStats, 1000);
+    }
+
+    function finishLesson() {
+      completion.classList.add("show");
+      const correct = typed.filter((v) => v === true).length;
+      const totalTyped = typed.filter((v) => v !== null).length;
+      const accuracy = totalTyped ? Math.round((correct / totalTyped) * 100) : 0;
+      const seconds = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+      completionSummary.textContent = `准确率 ${accuracy}% · 用时 ${seconds}s`;
+    }
+
+    function handleKeydown(event) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      if (event.key === "Backspace") {
+        event.preventDefault();
+        if (index > 0) {
+          index -= 1;
+          typed[index] = null;
+          renderTarget();
+          updateStats();
+          updateGuides();
+        }
+        return;
+      }
+
+      const key = normalizeKey(event.key);
+      if (!key) return;
+      event.preventDefault();
+
+      if (!startTime) {
+        startTimer();
+      }
+
+      if (index >= activeLesson.text.length) return;
+
+      const expected = activeLesson.text[index];
+      const isCorrect = key === expected;
+      typed[index] = isCorrect;
+      index += 1;
+
+      renderTarget();
+      updateStats();
+      updateGuides();
+      flashPressedKey(key);
+      playTone(isCorrect ? "correct" : "wrong");
+
+      feedback.textContent = isCorrect ? "正确！" : `错误，目标是 ${expected === " " ? "空格" : expected}`;
+      feedback.className = `feedback ${isCorrect ? "good" : "bad"}`;
+
+      if (index >= activeLesson.text.length) {
+        clearInterval(timerId);
+        timerId = null;
+        finishLesson();
+      }
+    }
+
+    lessonSelect.addEventListener("change", (event) => {
+      setLesson(event.target.value);
+    });
+
+    startBtn.addEventListener("click", () => {
+      resetLesson();
+      ensureAudio();
+      ghostInput.focus();
+    });
+
+    soundBtn.addEventListener("click", () => {
+      muted = !muted;
+      soundBtn.textContent = `声音：${muted ? "关" : "开"}`;
+    });
+
+    document.addEventListener("keydown", handleKeydown);
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target.closest("select, button, input, label, option")) return;
+      ghostInput.focus();
+    });
+
+    buildLessonOptions();
+    buildKeyboard();
+    buildFingerIcons();
+    setLesson(lessons[0].id);
+
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(() => {
+        positionFingerHome();
+        moveFingerIcons(activeLesson.text[index] || " ");
+      });
+    });
+  </script>
+</body>
+</html>
