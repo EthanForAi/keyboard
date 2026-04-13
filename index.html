@@ -583,6 +583,7 @@
   <input id="ghostInput" class="sr-only" autocomplete="off" />
 
   <script>
+    // 课程文本按字符逐个校验，空格也会作为练习目标保留下来。
     const lessons = [
       {
         id: "home",
@@ -611,6 +612,7 @@
       }
     ];
 
+    // 键位到手指的映射会同时驱动键盘高亮、手指名称和悬浮指示。
     const fingerMap = {
       "`": "l-pinky",
       "1": "l-pinky",
@@ -801,6 +803,7 @@
     let timerId = null;
     let muted = false;
     let audioCtx = null;
+    // 这里只缓存实际参与输入练习的键，功能键不参与目标匹配。
     let keyElements = new Map();
     const fingerIcons = new Map();
     let lastTargetKey = null;
@@ -838,6 +841,7 @@
           if (item.key === "f" || item.key === "j") keyEl.dataset.home = "true";
           if (item.key === " ") keyEl.classList.add("space");
 
+          // 后续高亮目标键和按压反馈都复用这份键位索引。
           if (shouldMapKey(item.key)) {
             keyElements.set(item.key, keyEl);
           }
@@ -866,6 +870,7 @@
       if (!keyEl || !keyboardStage) return null;
       const keyRect = keyEl.getBoundingClientRect();
       const stageRect = keyboardStage.getBoundingClientRect();
+      // 手指图标覆盖层和键盘共享同一个舞台容器，所以要换算成相对坐标。
       return {
         x: keyRect.left - stageRect.left + keyRect.width / 2,
         y: keyRect.top - stageRect.top + keyRect.height / 2
@@ -887,6 +892,7 @@
       icon.style.top = `${pos.y + offsetY}px`;
     }
 
+    // 初始化或重置时，把每根手指放回标准基准位。
     function positionFingerHome() {
       const thumbOffset = getThumbOffset();
       const yOffset = -6;
@@ -915,6 +921,7 @@
       fingerIcons.get(finger)?.classList.add("active");
     }
 
+    // 只有目标字符对应的手指会离开基准位，其余手指保持在 home row。
     function moveFingerIcons(nextChar) {
       const finger = fingerMap[nextChar] || null;
       const thumbOffset = getThumbOffset();
@@ -965,6 +972,7 @@
 
     function resetLesson() {
       index = 0;
+      // null 表示未输入，true/false 分别表示该位置输入正确或错误。
       typed = Array.from({ length: activeLesson.text.length }, () => null);
       startTime = null;
       clearInterval(timerId);
@@ -978,6 +986,7 @@
       updateGuides();
     }
 
+    // 每次输入后按当前进度重绘字符状态，保证 current/correct/wrong 同步。
     function renderTarget() {
       targetDisplay.innerHTML = "";
       activeLesson.text.split("").forEach((ch, i) => {
@@ -1116,6 +1125,7 @@
 
       if (event.key === "Backspace") {
         event.preventDefault();
+        // 允许学习者回退一个字符重新练习，而不是整句重来。
         if (index > 0) {
           index -= 1;
           typed[index] = null;
@@ -1138,6 +1148,7 @@
 
       const expected = activeLesson.text[index];
       const isCorrect = key === expected;
+      // 当前位置无论对错都向前推进，和常见打字练习器的节奏保持一致。
       typed[index] = isCorrect;
       index += 1;
 
